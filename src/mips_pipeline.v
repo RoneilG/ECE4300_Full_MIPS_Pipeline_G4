@@ -52,7 +52,7 @@ module mips_pipeline(
         .clk(clk), 
         .rst(rst), 
         .wb_reg_write(WB_wb_ctl[1]),
-        .wb_write_reg_location(MEM_write_reg),
+        .wb_write_reg_location(WB_write_reg),
         .mem_wb_write_data(write_data), 
         .if_id_instr(instr), 
         .if_id_npc(ID_npc),
