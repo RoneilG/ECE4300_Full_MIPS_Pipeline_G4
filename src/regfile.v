@@ -13,10 +13,7 @@ module regfile(
     initial begin
         for (i = 0; i < 32; i = i + 1)
             REG[i] = 32'b0;
-        
-        for (i = 0; i < 32; i = i + 1)
-            REG[i] = i;
-        end
+    end
 
     always @(negedge clk or negedge rst) begin
         if (!rst) begin
