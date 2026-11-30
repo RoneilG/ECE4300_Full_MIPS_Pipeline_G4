@@ -1,11 +1,11 @@
 `timescale 1ns / 1ps
 
 /*
-Instantiates and serves as the data memory. 
-Its inputs are alu_result, rdata2out, memwrite, and memread, which stem from the EX/MEM latch.
-The output, read_data, goes to the MEM/WB latch. 
-If memread is true, then read_data is re-assigned as the value in current address. If memwrite is true,
-then read_data is unaltered, and instead, the value in the current address is changed to rdata2out. 
+    Instantiates and serves as the data memory. 
+    Its inputs are alu_result, rdata2out, memwrite, and memread, which stem from the EX/MEM latch.
+    The output, read_data, goes to the MEM/WB latch. 
+    If memread is true, then read_data is re-assigned as the value in current address. If memwrite is true,
+    then read_data is unaltered, and instead, the value in the current address is changed to rdata2out. 
 */
 
 module data_memory (
@@ -48,7 +48,7 @@ module data_memory (
         $display("\t...");
         $display("\tDMEM[%0d] = %0d", 255, DMEM[255]);
         
-        $display("\n\n\tChanges to Data Memory:");
+        $display("\n\n\tChanges to Registers/Data Memory:");
        end
        
     always@(negedge clk or negedge rst) begin
@@ -63,10 +63,9 @@ module data_memory (
             
             if (memwrite) begin // store            
                 DMEM[addr] <= write_data; //writes data to address specified by addr wire
-                $display("\tDMEM[%0d] has been written into and changed to %0d", addr, write_data);
+                $display("\tDMEM[%0d] has been written into and changed to %0d at %0t", addr, write_data, $time);
             end 
         end
     end
     
-
 endmodule
