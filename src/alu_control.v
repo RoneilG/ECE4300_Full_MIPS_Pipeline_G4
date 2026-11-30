@@ -3,6 +3,7 @@
 // Unit takes in 6-bit funct and alu_op and output the "select" for the ALU
 
 module alu_control(
+    input clk, rst,
     input [5:0] funct,
     input [1:0] alu_op,
     
@@ -36,8 +37,13 @@ module alu_control(
         select <= 3'd0;
     end
     
-    always @ (*) begin
-        case(alu_op)       // Assign outputs for each ALUop based on table                    
+    always @ (negedge clk or negedge rst) begin
+        if (!rst) begin
+            select <= select;
+        end
+        
+        else begin
+            case(alu_op)       // Assign outputs for each ALUop based on table                    
             LW_SW: select <= ALUadd;       
             BEQ: select <= ALUsub;
             
@@ -50,10 +56,11 @@ module alu_control(
                     FUNCTslt: select <= ALUslt;
                     default: select  <= ALUx;
                 endcase
-            end    
+            end  
             
             UNKNOWN: select <= ALUx;
             default: select <= select;
         endcase
+        end
     end
 endmodule
