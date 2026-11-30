@@ -23,7 +23,7 @@ module control(
         ex <= 4'd0;
     end
     
-    always @ (posedge clk or negedge rst) begin
+    always @ (negedge clk or negedge rst) begin
         if (!rst) begin         // All outputs are zero on clear
             wb <= 2'd0;
             mem <= 3'd0;
