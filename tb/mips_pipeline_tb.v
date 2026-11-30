@@ -10,6 +10,7 @@ module mips_pipeline_tb;
     );
 
     initial begin
+        $timeformat(-9, 2, " ns", 10);
         clk = 0;
         forever #5 clk = ~clk; // 10ns clock period
     end
@@ -20,6 +21,7 @@ module mips_pipeline_tb;
     end
     
     /* Instructions:
+    lb $zero, 0x0($zero)
     lw $at, 0x1($zero)
     lw $v0, 0x2($zero)
     lw $v1, 0x3($zero)
