@@ -14,16 +14,8 @@ initial begin
         for (i = 0; i < 32; i = i + 1)
             REG[i] = 32'b0;
 
-        REG[0] = 32'h002300AA;
-        REG[1] = 32'h10654321;
-        REG[2] = 32'h00100022;
-        REG[3] = 32'h8C123456;
-        REG[4] = 32'h8F123456;
-        REG[5] = 32'hAD654321;
-        REG[6] = 32'h60000066;
-        REG[7] = 32'h13012345;
-        REG[8] = 32'hAC654321;
-        REG[9] = 32'h12012345;
+        for (i = 0; i < 127; i = i + 1)
+            REG[i] = i;
     end
 
     always @(negedge clk or negedge rst) begin
