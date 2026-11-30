@@ -35,25 +35,25 @@ module control(
                 RTYPE: begin    
                     wb <= 2'b10;
                     mem <= 3'b000;
-                    ex <= 4'b1100;
+                    ex <= 4'b1001;
                 end
                 
                 LW: begin
                     wb <= 2'b11;
                     mem <= 3'b010;
-                    ex <= 4'b0001;
+                    ex <= 4'b0010;
                 end            
                 
                 SW: begin
                     wb <= 2'b0X;
                     mem <= 3'b001;
-                    ex <= 4'bX001;
+                    ex <= 4'b001X;
                 end    
                 
                 BEQ: begin
                     wb <= 2'b0X;
                     mem <= 3'b100;
-                    ex <= 4'bX010;
+                    ex <= 4'b010X;
                 end    
                 
                 default: begin
