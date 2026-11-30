@@ -44,23 +44,24 @@ module alu_control(
         
         else begin
             case(alu_op)       // Assign outputs for each ALUop based on table                    
-            LW_SW: select <= ALUadd;       
-            BEQ: select <= ALUsub;
-            
-            RTYPE: begin
-                case(funct) // This is for the R-Type instructions
-                    FUNCTadd: select <= ALUadd;
-                    FUNCTsub: select <= ALUsub;
-                    FUNCTand: select <= ALUand;
-                    FUNCTor:  select <= ALUor;
-                    FUNCTslt: select <= ALUslt;
-                    default: select  <= ALUx;
-                endcase
-            end  
-            
-            UNKNOWN: select <= ALUx;
-            default: select <= select;
-        endcase
+                LW_SW: select <= ALUadd;
+                BEQ: select <= ALUsub;
+                
+                RTYPE: begin
+                    case(funct) // This is for the R-Type instructions
+                        FUNCTadd: select <= ALUadd;
+                        FUNCTsub: select <= ALUsub;
+                        FUNCTand: select <= ALUand;
+                        FUNCTor:  select <= ALUor;
+                        FUNCTslt: select <= ALUslt;
+                        default: select  <= ALUx;
+                    endcase
+                end  
+                
+                UNKNOWN: select <= ALUx;
+                
+                default: select <= select;
+            endcase
         end
     end
 endmodule
