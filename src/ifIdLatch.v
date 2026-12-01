@@ -9,7 +9,7 @@ module ifIdLatch(
     always @(posedge clk or negedge rst) begin
         if (!rst) begin
             pc_out    <= 32'h00000000;
-            instr_out <= 32'h00000000;
+            instr_out <= 32'hFC000000;
         end
         else begin
             pc_out    <= pc_in;
