@@ -36,6 +36,8 @@ module execute (
 
 
     alu_control alu_control_unit (
+        .clk     (clk),
+        .rst     (rst),
         .funct  (sign_extended[5:0]),
         .alu_op (alu_op),
         .select (alu_control_signal)
