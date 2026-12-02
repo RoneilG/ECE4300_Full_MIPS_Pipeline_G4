@@ -41,4 +41,4 @@
 ### Optimized File
 |---|
 | [`[forwarding_unit].v`](https://github.com/RoneilG/ECE4300_Full_MIPS_Pipeline_G4/blob/main/src/forwarding_unit.v) | 
-| [`[instr_mem_optimized].v`]() | 
+| [`[instr_mem_optimized].mem`]() | 
