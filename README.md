@@ -39,6 +39,8 @@
 <img width="597" height="189" alt="image" src="https://github.com/user-attachments/assets/47492509-3f34-4493-94bd-1a2aa17519c4" />
 
 ### Optimized File
+
+| File |
 |---|
 | [`[forwarding_unit].v`](https://github.com/RoneilG/ECE4300_Full_MIPS_Pipeline_G4/blob/main/src/forwarding_unit.v) | 
-| [`[instr_mem_optimized].mem`]() | 
+| [`[instr_mem_optimized].mem`](https://github.com/RoneilG/ECE4300_Full_MIPS_Pipeline_G4/blob/main/src/instr_mem_optimization.mem) | 
