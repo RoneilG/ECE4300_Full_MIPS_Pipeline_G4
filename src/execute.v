@@ -2,9 +2,9 @@
 
 module execute (
     input  wire        clk, rst, reg_dst, alu_src,
-    input  wire [1:0]  wb_ctl, alu_op,
+    input  wire [1:0]  wb_ctl, alu_op, forward_a, forward_b,
     input  wire [2:0]  mem_ctl,
-    input  wire [31:0] npc, read_data1, read_data2, sign_extended,
+    input  wire [31:0] npc, read_data1, read_data2, sign_extended, ex_mem_forward_value, mem_wb_forward_value,
     input  wire [4:0]  instr_20_16, instr_15_11,
     output wire [1:0]  wb_ctl_out,
     output wire        branch, mem_read, mem_write, zero,
@@ -18,70 +18,90 @@ module execute (
     wire [2:0] alu_control_signal;
     wire       zero_internal;
     wire [4:0] destination_register;
+    
 
+
+    wire [31:0] forwarded_read_data1;
+    wire [31:0] forwarded_read_data2;
+
+    wire [2:0] alu_control_signal;
+    wire zero_internal;
+
+    wire [4:0] destination_register;
+
+    // Forward ALU input A
+    assign forwarded_read_data1 =
+           (forward_a == 2'b10) ? ex_mem_forward_value :
+           (forward_a == 2'b01) ? mem_wb_forward_value :
+                                  read_data1;
+
+    // Forward ALU input B
+    assign forwarded_read_data2 =
+           (forward_b == 2'b10) ? ex_mem_forward_value :
+           (forward_b == 2'b01) ? mem_wb_forward_value :
+                                  read_data2;
 
     adder branch_adder (
-        .add_in1  (npc),
-        .add_in2  (sign_extended),
-        .add_out  (branch_address)
+        .add_in1(npc),
+        .add_in2(sign_extended),
+        .add_out(branch_address)
     );
 
-
+    // Select forwarded register value or immediate
     ex_top_mux alu_input_mux (
-        .out  (alu_input_b),
-        .in0  (read_data2),
-        .in1  (sign_extended),
-        .sel  (alu_src)
+        .out(alu_input_b),
+        .in0(forwarded_read_data2),
+        .in1(sign_extended),
+        .sel(alu_src)
     );
-
 
     alu_control alu_control_unit (
-        .clk     (clk),
-        .rst     (rst),
-        .funct  (sign_extended[5:0]),
-        .alu_op (alu_op),
-        .select (alu_control_signal)
+        .clk(clk),
+        .rst(rst),
+        .funct(sign_extended[5:0]),
+        .alu_op(alu_op),
+        .select(alu_control_signal)
     );
 
     alu alu_unit (
-        .read_data1  (read_data1),
-        .top_mux_out (alu_input_b),
-        .control     (alu_control_signal),
-        .result      (alu_result_internal),
-        .zero        (zero_internal)
+        .read_data1(forwarded_read_data1),
+        .top_mux_out(alu_input_b),
+        .control(alu_control_signal),
+        .result(alu_result_internal),
+        .zero(zero_internal)
     );
-
 
     ex_bottom_mux destination_mux (
-        .a   (instr_15_11),
-        .b   (instr_20_16),
-        .sel (reg_dst),
-        .y   (destination_register)
+        .a(instr_15_11),
+        .b(instr_20_16),
+        .sel(reg_dst),
+        .y(destination_register)
     );
 
-
     Ex_Mem_Latch ex_mem_latch (
-        .clk            (clk),
-        .rst            (rst),
-        .aluzero_in     (zero_internal),
+        .clk(clk),
+        .rst(rst),
 
-        .ctlwb_in       (wb_ctl),
-        .ctlm_in        (mem_ctl),
+        .aluzero_in(zero_internal),
 
-        .adder_in       (branch_address),
-        .aluout_in      (alu_result_internal),
-        .readdat2_in    (read_data2),
-        .muxout_in      (destination_register),
+        .ctlwb_in(wb_ctl),
+        .ctlm_in(mem_ctl),
 
-        .ctlwb_out      (wb_ctl_out),
-        .branch         (branch),
-        .memread        (mem_read),
-        .memwrite       (mem_write),
-        .zero           (zero),
+        .adder_in(branch_address),
+        .aluout_in(alu_result_internal),
 
-        .add_result     (add_result),
-        .alu_result     (alu_result),
-        .readdat2_out   (read_data2_out),
+        .readdat2_in(forwarded_read_data2),
+        .muxout_in(destination_register),
+
+        .ctlwb_out(wb_ctl_out),
+        .branch(branch),
+        .memread(mem_read),
+        .memwrite(mem_write),
+        .zero(zero),
+
+        .add_result(add_result),
+        .alu_result(alu_result),
+        .readdat2_out(read_data2_out),
         .five_bit_muxout(write_register)
     );
 
