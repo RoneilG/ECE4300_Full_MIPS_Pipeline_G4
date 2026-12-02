@@ -37,3 +37,8 @@
 <img width="2069" height="1371" alt="image" src="https://github.com/user-attachments/assets/a63c12c4-b31a-477a-a507-183d9e236c13" />
 <img width="2025" height="464" alt="image" src="https://github.com/user-attachments/assets/ab83767c-d555-4983-ac51-4b9cd030562b" />
 <img width="597" height="189" alt="image" src="https://github.com/user-attachments/assets/47492509-3f34-4493-94bd-1a2aa17519c4" />
+
+### Optimized File
+|---|
+| [`[forwarding_unit].v`]() | 
+| [`[instr_mem_optimized].v`]() | 
