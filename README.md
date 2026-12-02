@@ -27,3 +27,5 @@
 <img width="737" height="1114" alt="mips_pipelines_waveform_unopt4" src="https://github.com/user-attachments/assets/e883c8f3-1e8e-4583-9483-e136a2fc7b62" />
 
 ### Optimized
+| [`[forwarding_unit].v`]() | 
+| [`[instr_mem_optimization].v`]() | 
