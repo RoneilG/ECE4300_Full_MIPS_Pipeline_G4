@@ -10,6 +10,7 @@
 | [`[execute].v`](https://github.com/RoneilG/ECE4300_Full_MIPS_Pipeline_G4/blob/main/src/execute.v) | 
 | [`[memory].v`](https://github.com/RoneilG/ECE4300_Full_MIPS_Pipeline_G4/blob/main/src/memory.v) | 
 | [`[wb_mux].v`](https://github.com/RoneilG/ECE4300_Full_MIPS_Pipeline_G4/blob/main/src/wb_mux.v) | 
+| [`[forwarding_unit].v`](https://github.com/RoneilG/ECE4300_Full_MIPS_Pipeline_G4/blob/main/src/forwarding_unit.v) | 
 
 ## Testbench
 
